@@ -57,6 +57,7 @@ sample outputs, lazy queries, struct outputs, bare `Series` handling, and
 with short names, full names, LaTeX math formulas, and source references:
 
 - [docs/quickstart.md](docs/quickstart.md): full getting-started guide and missing-value handling.
+- [docs/why-polars.md](docs/why-polars.md): why Belugas chooses Polars over Pandas.
 - [docs/indicators.md](docs/indicators.md): master index, shared conventions, and warm-up table.
   - [moving averages](docs/indicators-overlays-averages.md) · [price overlays](docs/indicators-overlays-price.md) · [momentum oscillators](docs/indicators-momentum-oscillators.md) · [trend and direction](docs/indicators-momentum-trend.md) · [other momentum](docs/indicators-momentum-other.md) · [volume and returns](docs/indicators-volume-returns.md) · [volatility and cycle](docs/indicators-volatility-cycle.md) · [statistics](docs/indicators-statistics.md)
 - [docs/patterns.md](docs/patterns.md): candlestick pattern overview, settings, and warm-ups.
