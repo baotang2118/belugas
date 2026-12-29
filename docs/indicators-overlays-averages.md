@@ -44,8 +44,8 @@ propagation, because a null does not count as an observed sample.
 A linearly weighted average: the most recent value carries weight $n$, the one
 before it $n-1$, down to weight $1$ at the oldest value in the window.
 
-$$\mathrm{WMA}_t = \frac{\sum_{i=0}^{n-1} (n-i)\,P_{t-i}}{\sum_{k=1}^{n} k}
-= \frac{2}{n(n+1)} \sum_{i=0}^{n-1} (n-i)\,P_{t-i}, \qquad t \ge n-1$$
+$$\mathrm{WMA}_t = \frac{\sum_{i=0}^{n-1} (n-i)\thinspace P_{t-i}}{\sum_{k=1}^{n} k}
+= \frac{2}{n(n+1)} \sum_{i=0}^{n-1} (n-i)\thinspace P_{t-i}, \qquad t \ge n-1$$
 
 The linear ramp makes a WMA respond faster than an SMA of the same window while
 still forgetting a value completely once it leaves the window — unlike an EMA,
@@ -81,7 +81,7 @@ SMA null rule, so no otherwise-valid row is discarded.
 
 A recursive average whose weights decay geometrically into the past:
 
-$$\mathrm{EMA}_t = \alpha P_t + (1-\alpha)\,\mathrm{EMA}_{t-1}$$
+$$\mathrm{EMA}_t = \alpha P_t + (1-\alpha)\thinspace\mathrm{EMA}_{t-1}$$
 
 The smoothing factor defaults to the standard window-derived value
 
@@ -101,7 +101,7 @@ Seeds the recursion with the simple moving average of the first complete
 window, then recurses:
 
 $$\mathrm{EMA}_{n-1} = \frac{1}{n}\sum_{i=0}^{n-1} P_i, \qquad
-\mathrm{EMA}_t = \alpha P_t + (1-\alpha)\,\mathrm{EMA}_{t-1} \;\; (t \ge n)$$
+\mathrm{EMA}_t = \alpha P_t + (1-\alpha)\thinspace\mathrm{EMA}_{t-1} \;\; (t \ge n)$$
 
 This matches TA-Lib's `EMA`.
 
@@ -170,7 +170,7 @@ a Python-level loop.
 An EMA lags the price; a second EMA applied to the first lags it by roughly the
 same amount again. Subtracting that second-order lag cancels most of the first:
 
-$$\mathrm{DEMA}_t = 2\,\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
+$$\mathrm{DEMA}_t = 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
 \qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right)$$
 
 Both passes use the same $n$ and the same $\alpha$. The result is faster than a
@@ -209,7 +209,7 @@ warm-up without any explicit offset bookkeeping.
 
 Extends the same lag-cancellation idea to a third pass:
 
-$$\mathrm{TEMA}_t = 3\,\mathrm{EMA}^{(1)}_t - 3\,\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,
+$$\mathrm{TEMA}_t = 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,
 \qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\!\left(\mathrm{EMA}^{(2)}\right)$$
 
 The coefficients $3, -3, 1$ come from expanding $1 - (1 - E)^3$, where $E$ is
@@ -289,7 +289,7 @@ matches the TA-Lib lookback, which likewise ignores `vfactor`.
 
 Three weighted averages arranged so that the lag of the first two cancels:
 
-$$\mathrm{HMA}_t = \mathrm{WMA}\!\left(2\,\mathrm{WMA}(P, \lfloor n/2 \rfloor) - \mathrm{WMA}(P, n),\ \lfloor \sqrt{n} \rfloor\right)_t$$
+$$\mathrm{HMA}_t = \mathrm{WMA}\!\left(2\thinspace\mathrm{WMA}(P, \lfloor n/2 \rfloor) - \mathrm{WMA}(P, n),\ \lfloor \sqrt{n} \rfloor\right)_t$$
 
 Doubling the half-length average and subtracting the full-length one produces a
 series that *overshoots* the current price by roughly the lag it was carrying;
@@ -440,8 +440,8 @@ comes from how fast the measured phase $\phi_t$ (in degrees) is turning:
 $$\Delta\phi_t = \max\!\left(\phi_{t-1} - \phi_t,\ 1\right), \qquad
 \alpha_t = \max\!\left(\frac{F}{\Delta\phi_t},\ S\right)$$
 
-$$\mathrm{MAMA}_t = \alpha_t P_t + (1-\alpha_t)\,\mathrm{MAMA}_{t-1}, \qquad
-\mathrm{FAMA}_t = \frac{\alpha_t}{2}\,\mathrm{MAMA}_t + \left(1 - \frac{\alpha_t}{2}\right)\mathrm{FAMA}_{t-1}$$
+$$\mathrm{MAMA}_t = \alpha_t P_t + (1-\alpha_t)\thinspace\mathrm{MAMA}_{t-1}, \qquad
+\mathrm{FAMA}_t = \frac{\alpha_t}{2}\thinspace\mathrm{MAMA}_t + \left(1 - \frac{\alpha_t}{2}\right)\mathrm{FAMA}_{t-1}$$
 
 where $F$ = `fast_limit` (default `0.5`) and $S$ = `slow_limit` (default
 `0.05`). Because $\Delta\phi_t \ge 1$, the ratio $F / \Delta\phi_t$ is already

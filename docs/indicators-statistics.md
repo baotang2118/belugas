@@ -106,11 +106,11 @@ ordinary least-squares line through the window with oldest bar at $j = 0$ and
 newest bar at $j = n - 1$ (`window >= 2`):
 
 $$S_y = \sum_{j=0}^{n-1} P_{t-(n-1)+j}, \qquad
-S_{jy} = \sum_{j=0}^{n-1} j\,P_{t-(n-1)+j}$$
+S_{jy} = \sum_{j=0}^{n-1} j\thinspace P_{t-(n-1)+j}$$
 
-$$m_t = \frac{12\left(S_{jy} - S_y\,\dfrac{n - 1}{2}\right)}{n(n - 1)(n + 1)},
+$$m_t = \frac{12\left(S_{jy} - S_y\thinspace\dfrac{n - 1}{2}\right)}{n(n - 1)(n + 1)},
 \qquad
-b_t = \frac{S_y}{n} - m_t\,\frac{n - 1}{2}$$
+b_t = \frac{S_y}{n} - m_t\thinspace\frac{n - 1}{2}$$
 
 Leading nulls: $n - 1$ for all five. Default $n = 14$.
 
@@ -148,7 +148,7 @@ Slope angle in **degrees**. Depends on the vertical scale of the input.
 
 ### TSF — Time Series Forecast
 
-$$\mathrm{TSF}_t = b_t + m_t\,n = \mathrm{LINEARREG}_t + m_t$$
+$$\mathrm{TSF}_t = b_t + m_t\thinspace n = \mathrm{LINEARREG}_t + m_t$$
 
 Fitted line extrapolated one bar past the end of the window ($j = n$).
 

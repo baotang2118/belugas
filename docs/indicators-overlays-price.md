@@ -13,8 +13,8 @@ $$\mathrm{middle}_t = \mathrm{SMA}_t, \qquad
 \sigma_t = \sqrt{\frac{1}{n - \mathrm{ddof}} \sum_{i=0}^{n-1}
 \left(P_{t-i} - \mathrm{middle}_t\right)^2}$$
 
-$$\mathrm{upper}_t = \mathrm{middle}_t + k\,\sigma_t, \qquad
-\mathrm{lower}_t = \mathrm{middle}_t - k\,\sigma_t$$
+$$\mathrm{upper}_t = \mathrm{middle}_t + k\thinspace\sigma_t, \qquad
+\mathrm{lower}_t = \mathrm{middle}_t - k\thinspace\sigma_t$$
 
 where $k$ is `num_std`, defaulting to `2.0`.
 

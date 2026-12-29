@@ -11,13 +11,13 @@ Oscillators built from price changes, ranges, or bar-level price movement.
 The share of recent price movement that was upward, scaled to $[0, 100]$.
 Each bar's change is split into a gain and a loss:
 
-$$G_t = \max(P_t - P_{t-1},\, 0), \qquad L_t = \max(P_{t-1} - P_t,\, 0)$$
+$$G_t = \max(P_t - P_{t-1},\thinspace 0), \qquad L_t = \max(P_{t-1} - P_t,\thinspace 0)$$
 
 Both are smoothed with **Wilder's moving average** — an EMA with
 $\alpha = 1/n$ — seeded with the mean of the first $n$ changes:
 
-$$\bar{G}_t = \frac{(n-1)\,\bar{G}_{t-1} + G_t}{n}, \qquad
-\bar{L}_t = \frac{(n-1)\,\bar{L}_{t-1} + L_t}{n}$$
+$$\bar{G}_t = \frac{(n-1)\thinspace\bar{G}_{t-1} + G_t}{n}, \qquad
+\bar{L}_t = \frac{(n-1)\thinspace\bar{L}_{t-1} + L_t}{n}$$
 
 $$\mathrm{RSI}_t = \begin{cases}
 100 \cdot \dfrac{\bar{G}_t}{\bar{G}_t + \bar{L}_t} & \text{if } \bar{G}_t + \bar{L}_t > 0 \\[2mm]
@@ -61,7 +61,7 @@ $$\mathrm{CMO}_t = \begin{cases}
 0.0 & \text{otherwise}
 \end{cases}$$
 
-Away from a flat window this is exactly $2\,\mathrm{RSI}_t - 100$. A window with
+Away from a flat window this is exactly $2\thinspace\mathrm{RSI}_t - 100$. A window with
 neither a gain nor a loss reports **0.0** — matching TA-Lib (whereas `rsi`
 reports `50.0`).
 
@@ -247,7 +247,7 @@ $$x_t = \begin{cases}
 0 & \text{otherwise}
 \end{cases}$$
 
-$$u_t = \mathrm{clamp}\!\left(0.33\,x_t + 0.67\,u_{t-1},\ -0.999,\ 0.999\right)$$
+$$u_t = \mathrm{clamp}\!\left(0.33\thinspace x_t + 0.67\thinspace u_{t-1},\ -0.999,\ 0.999\right)$$
 
 $$\mathrm{FISHER}_t = \frac{1}{2}\ln\!\left(\frac{1 + u_t}{1 - u_t}\right) + \frac{1}{2}\mathrm{FISHER}_{t-1},
 \qquad \mathrm{signal}_t = \mathrm{FISHER}_{t-1}$$

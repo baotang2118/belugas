@@ -22,7 +22,7 @@ $H_t$, $L_t$, and $C_{t-1}$ are all known.
 Wilder's smoothing of True Range — an EMA with $\alpha = 1/n$, seeded with the
 simple mean of the first $n$ true ranges:
 
-$$\mathrm{ATR}_t = \frac{(n-1)\,\mathrm{ATR}_{t-1} + \mathrm{TR}_t}{n}, \qquad t \ge n$$
+$$\mathrm{ATR}_t = \frac{(n-1)\thinspace\mathrm{ATR}_{t-1} + \mathrm{TR}_t}{n}, \qquad t \ge n$$
 
 Warm-up is $n$ leading nulls, matching TA-Lib.
 
@@ -92,23 +92,23 @@ John Ehlers' digital signal-processing indicators derive `ht_dcperiod`,
 2. **Improved Hilbert Transformer channels** (detrender, quadrature $Q_t$,
    rotated in-phase $JI_t$, rotated quadrature $JQ_t$) using Ehlers'
    coefficients $A = 0.0962$, $B = 0.5769$, and bandwidth scale
-   $k_t = 0.075\,D_{t-1} + 0.54$:
-   $$h_t = k_t\left(A x_t - b_t^{(s)} - \text{prev}^{(p)} + B\,\text{prev\_input}^{(p)}\right)$$
+   $k_t = 0.075\thinspace D_{t-1} + 0.54$:
+   $$h_t = k_t\left(A x_t - b_t^{(s)} - \text{prev}^{(p)} + B\thinspace\text{prev\_input}^{(p)}\right)$$
    where $b^{(p)}$ are odd/even parity buffers updated per bar, and $I_t$ is
    the parity-buffered, delayed detrender value.
 3. **Homodyne discriminator & smoothing:**
-   $$I2_t = 0.2(I_t - JQ_t) + 0.8\,I2_{t-1}, \qquad
-   Q2_t = 0.2(Q_t + JI_t) + 0.8\,Q2_{t-1}$$
-   $$R_t = 0.2(I2_t I2_{t-1} + Q2_t Q2_{t-1}) + 0.8\,R_{t-1}, \qquad
-   X_t = 0.2(I2_t Q2_{t-1} - Q2_t I2_{t-1}) + 0.8\,X_{t-1}$$
+   $$I2_t = 0.2(I_t - JQ_t) + 0.8\thinspace I2_{t-1}, \qquad
+   Q2_t = 0.2(Q_t + JI_t) + 0.8\thinspace Q2_{t-1}$$
+   $$R_t = 0.2(I2_t I2_{t-1} + Q2_t Q2_{t-1}) + 0.8\thinspace R_{t-1}, \qquad
+   X_t = 0.2(I2_t Q2_{t-1} - Q2_t I2_{t-1}) + 0.8\thinspace X_{t-1}$$
 4. **Dominant period candidate, clamping, and smoothing:**
    $$D_t^\ast = \begin{cases}
    \dfrac{360^\circ}{\arctan(X_t/R_t) \cdot 180^\circ/\pi}, & R_t \ne 0,\ X_t \ne 0 \\
    D_{t-1}, & \text{otherwise}
    \end{cases}$$
    $$D_t^\ast \leftarrow \operatorname{clamp}\!\left(\operatorname{clamp}(D_t^\ast,\ [0.67 D_{t-1},\ 1.5 D_{t-1}]),\ [6, 50]\right)$$
-   $$D_t = 0.2\,D_t^\ast + 0.8\,D_{t-1}, \qquad
-   \widehat{D}_t = 0.33\,D_t + 0.67\,\widehat{D}_{t-1}$$
+   $$D_t = 0.2\thinspace D_t^\ast + 0.8\thinspace D_{t-1}, \qquad
+   \widehat{D}_t = 0.33\thinspace D_t + 0.67\thinspace\widehat{D}_{t-1}$$
 
 **Null handling.** A null input terminates the scan; every subsequent row is
 null.
@@ -154,9 +154,9 @@ $[-45^\circ, 315^\circ]$). Warm-up is `63`.
 Using $\phi_t$ in **degrees** (converted to radians before evaluating
 $\sin$):
 
-$$\mathrm{sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\,\phi_t\right),
+$$\mathrm{sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\thinspace\phi_t\right),
 \qquad
-\mathrm{lead\_sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\,(\phi_t + 45^\circ)\right)$$
+\mathrm{lead\_sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\thinspace(\phi_t + 45^\circ)\right)$$
 
 Returns struct `(sine, lead_sine)`. Warm-up is `63`.
 
@@ -198,8 +198,8 @@ $$R_t = \sum_{j=0}^{n-1} \cos\!\left(\frac{2\pi j}{n}\right) P_{t-j}, \qquad
 I_t = \sum_{j=0}^{n-1} \sin\!\left(\frac{2\pi j}{n}\right) P_{t-j}$$
 
 $$\varphi_t = \begin{cases}
-\left(\arctan\!\left(\dfrac{I_t}{R_t}\right) + \pi\,[R_t < 0] + \dfrac{\pi}{2}\right) \bmod 2\pi & \text{if } |R_t| > 0.001 \\[2mm]
-\dfrac{\pi}{2}\,\mathrm{sgn}(I_t) & \text{otherwise}
+\left(\arctan\!\left(\dfrac{I_t}{R_t}\right) + \pi\thinspace[R_t < 0] + \dfrac{\pi}{2}\right) \bmod 2\pi & \text{if } |R_t| > 0.001 \\[2mm]
+\dfrac{\pi}{2}\thinspace\mathrm{sgn}(I_t) & \text{otherwise}
 \end{cases}$$
 
 $$\mathrm{sine}_t = \sin(\varphi_t), \qquad

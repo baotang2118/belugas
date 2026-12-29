@@ -9,7 +9,7 @@ Volume-derived indicators and price-return measures.
 ### AD — Chaikin Accumulation/Distribution Line
 
 $$\mathrm{AD}_t = \mathrm{AD}_{t-1} +
-\frac{(C_t - L_t) - (H_t - C_t)}{H_t - L_t}\,V_t$$
+\frac{(C_t - L_t) - (H_t - C_t)}{H_t - L_t}\thinspace V_t$$
 
 A bar with $H_t = L_t$ contributes `0.0`. No warm-up.
 
@@ -26,7 +26,7 @@ Defaults: `fast=3`, `slow=10`. Warm-up is `slow_period - 1`.
 
 ### OBV — On Balance Volume
 
-$$\mathrm{OBV}_t = \mathrm{OBV}_{t-1} + \mathrm{sgn}(C_t - C_{t-1})\,V_t$$
+$$\mathrm{OBV}_t = \mathrm{OBV}_{t-1} + \mathrm{sgn}(C_t - C_{t-1})\thinspace V_t$$
 
 The first bar seeds the total with its own volume (`OBV_0 = V_0`), matching
 TA-Lib. An unchanged close contributes `0.0`. No warm-up.
@@ -36,7 +36,7 @@ TA-Lib. An unchanged close contributes `0.0`. No warm-up.
 ### CMF — Chaikin Money Flow
 
 $$\mathrm{CMF}_t = \frac{\sum_{i=0}^{n-1}
-\dfrac{(C_{t-i} - L_{t-i}) - (H_{t-i} - C_{t-i})}{H_{t-i} - L_{t-i}}\,V_{t-i}}
+\dfrac{(C_{t-i} - L_{t-i}) - (H_{t-i} - C_{t-i})}{H_{t-i} - L_{t-i}}\thinspace V_{t-i}}
 {\sum_{i=0}^{n-1} V_{t-i}}$$
 
 Bounded in $[-1, 1]$. Zero summed volume reports `0.0`; a zero-range bar
@@ -46,7 +46,7 @@ contributes `0.0`. Warm-up is $n - 1$; default $n = 20$.
 
 ### FI — Force Index
 
-$$\mathrm{FI}_t = \mathrm{EMA}_n\!\left((C_t - C_{t-1})\,V_t\right)$$
+$$\mathrm{FI}_t = \mathrm{EMA}_n\!\left((C_t - C_{t-1})\thinspace V_t\right)$$
 
 Defaults: $n = 13$. Warm-up is $n$.
 
@@ -66,7 +66,7 @@ unsmoothed; a zero-volume bar reports `0.0`. Default $n = 14$; warm-up is $n$.
 
 ### VPT — Volume-Price Trend
 
-$$\mathrm{VPT}_t = \mathrm{VPT}_{t-1} + \frac{C_t - C_{t-1}}{C_{t-1}}\,V_t$$
+$$\mathrm{VPT}_t = \mathrm{VPT}_{t-1} + \frac{C_t - C_{t-1}}{C_{t-1}}\thinspace V_t$$
 
 Seeds at `0.0` on the first bar. No warm-up.
 
@@ -120,7 +120,7 @@ $$\mathrm{cm}_t = \begin{cases}
 d_{t-1} + d_t & \tau_t \ne \tau_{t-1} \\
 \mathrm{cm}_{t-1} + d_t & \text{otherwise}
 \end{cases}, \qquad
-\mathrm{vf}_t = 100\,V_t\,\tau_t\left|2\left(\frac{d_t}{\mathrm{cm}_t} - 1\right)\right|$$
+\mathrm{vf}_t = 100\thinspace V_t\thinspace\tau_t\left|2\left(\frac{d_t}{\mathrm{cm}_t} - 1\right)\right|$$
 
 $$\mathrm{KVO}_t = \mathrm{EMA}_{f}(\mathrm{vf})_t - \mathrm{EMA}_{s}(\mathrm{vf})_t$$
 
@@ -128,7 +128,7 @@ Defaults: `fast=34`, `slow=55`. Both EMAs use `mode="recursive"`. Warm-up is
 $s$ leading nulls. A trend with $\mathrm{cm}_t = 0$ contributes `0.0`.
 
 > **Canonical / TA-Lib note.** Klinger's published formula is written
-> $\mathrm{vf}_t = 100\,V_t\,\tau_t \cdot \left(2\,(d_t/\mathrm{cm}_t) - 1\right)$
+> $\mathrm{vf}_t = 100\thinspace V_t\thinspace\tau_t \cdot \left(2\thinspace(d_t/\mathrm{cm}_t) - 1\right)$
 > (without absolute value brackets); some implementations wrap the factor in
 > $|\cdot|$ (as documented here). See `KNOWLEDGE.md`.
 
@@ -144,7 +144,7 @@ No warm-up; a bar with $V_t = 0$ reports `0.0`.
 
 ### VWAP — Volume Weighted Average Price (Rolling)
 
-$$\mathrm{VWAP}_t = \frac{\sum_{i=0}^{n-1} \mathrm{TYPPRICE}_{t-i}\,V_{t-i}}
+$$\mathrm{VWAP}_t = \frac{\sum_{i=0}^{n-1} \mathrm{TYPPRICE}_{t-i}\thinspace V_{t-i}}
 {\sum_{i=0}^{n-1} V_{t-i}}, \qquad \mathrm{TYPPRICE}_t = \frac{H_t + L_t + C_t}{3}$$
 
 Rolling form (not session-anchored). A zero-volume window is **null**. Warm-up

@@ -23,16 +23,16 @@ Rolling threshold predicates (averaged strictly over **prior** bars, matching
 TA-Lib's `CandleSettings`):
 
 - $\mathrm{Long}(t): B_t > \overline{B}_{t,10}$ (10-bar avg body × 1.0)
-- $\mathrm{VeryLong}(t): B_t > 3\,\overline{B}_{t,10}$ (10-bar avg body × 3.0)
+- $\mathrm{VeryLong}(t): B_t > 3\thinspace\overline{B}_{t,10}$ (10-bar avg body × 3.0)
 - $\mathrm{Short}(t): B_t < \overline{B}_{t,10}$ (10-bar avg body × 1.0)
-- $\mathrm{Doji}(t): B_t \le 0.1\,\overline{R}_{t,10}$ (10-bar avg range × 0.1)
+- $\mathrm{Doji}(t): B_t \le 0.1\thinspace\overline{R}_{t,10}$ (10-bar avg range × 0.1)
 - $\mathrm{LongU}(t): U_t > B_t$, $\mathrm{LongS}(t): S_t > B_t$ (`SHADOW_LONG`)
 - $\mathrm{VLongU}(t): U_t > 2B_t$, $\mathrm{VLongS}(t): S_t > 2B_t$ (`SHADOW_VERY_LONG`)
 - $\mathrm{ShortU}(t): U_t < \overline{\mathrm{Sh}}_{t,10}$, $\mathrm{ShortS}(t): S_t < \overline{\mathrm{Sh}}_{t,10}$ (`SHADOW_SHORT`, avg of $(U+S)/2$ over 10 bars)
-- $\mathrm{VShortU}(t): U_t < 0.1\,\overline{R}_{t,10}$, $\mathrm{VShortS}(t): S_t < 0.1\,\overline{R}_{t,10}$ (`SHADOW_VERY_SHORT`)
-- $\mathrm{Near}(x, y, t): |x - y| \le 0.2\,\overline{R}_{t,5}$
-- $\mathrm{Far}(x, y, t): |x - y| \ge 0.6\,\overline{R}_{t,5}$
-- $\mathrm{Equal}(x, y, t): |x - y| \le 0.05\,\overline{R}_{t,5}$
+- $\mathrm{VShortU}(t): U_t < 0.1\thinspace\overline{R}_{t,10}$, $\mathrm{VShortS}(t): S_t < 0.1\thinspace\overline{R}_{t,10}$ (`SHADOW_VERY_SHORT`)
+- $\mathrm{Near}(x, y, t): |x - y| \le 0.2\thinspace\overline{R}_{t,5}$
+- $\mathrm{Far}(x, y, t): |x - y| \ge 0.6\thinspace\overline{R}_{t,5}$
+- $\mathrm{Equal}(x, y, t): |x - y| \le 0.05\thinspace\overline{R}_{t,5}$
 
 > **Trend-context note.** None of the recognisers in `belugas.pattern`
 > evaluate the prior trend; where traditional candlestick literature mentions
@@ -55,13 +55,13 @@ Explained* (3rd ed., 2006); TA-Lib `ta_CDL*.c`.
 ### `CDLDRAGONFLYDOJI` — Dragonfly Doji
 - **Warm-up:** 10 | **Output:** `+100`
 - **Formula:**
-  $$\mathrm{Doji}(t) \land \mathrm{VShortU}(t) \land S_t > 0.1\,\overline{R}_{t,10}$$
+  $$\mathrm{Doji}(t) \land \mathrm{VShortU}(t) \land S_t > 0.1\thinspace\overline{R}_{t,10}$$
 - **Source / Reference.** Nison (2001); TA-Lib `CDLDRAGONFLYDOJI` (`ta_CDLDRAGONFLYDOJI.c`).
 
 ### `CDLGRAVESTONEDOJI` — Gravestone Doji
 - **Warm-up:** 10 | **Output:** `+100`
 - **Formula:**
-  $$\mathrm{Doji}(t) \land \mathrm{VShortS}(t) \land U_t > 0.1\,\overline{R}_{t,10}$$
+  $$\mathrm{Doji}(t) \land \mathrm{VShortS}(t) \land U_t > 0.1\thinspace\overline{R}_{t,10}$$
 - **Source / Reference.** Nison (2001); TA-Lib `CDLGRAVESTONEDOJI` (`ta_CDLGRAVESTONEDOJI.c`).
 
 ### `CDLLONGLEGGEDDOJI` — Long Legged Doji
@@ -203,7 +203,7 @@ Explained* (3rd ed., 2006); TA-Lib `ta_CDL*.c`.
 ### `CDLINNECK` — In-Neck Pattern
 - **Warm-up:** 11 | **Output:** `-100`
 - **Formula:**
-  $$\mathrm{B}_{t-1}^{\mathrm{c}} \land \mathrm{Long}(t-1) \land \mathrm{W}_t \land O_t < L_{t-1} \land C_t \le C_{t-1} + 0.05\,\overline{R}_{t,5} \land C_t \ge C_{t-1}$$
+  $$\mathrm{B}_{t-1}^{\mathrm{c}} \land \mathrm{Long}(t-1) \land \mathrm{W}_t \land O_t < L_{t-1} \land C_t \le C_{t-1} + 0.05\thinspace\overline{R}_{t,5} \land C_t \ge C_{t-1}$$
 - **Source / Reference.** Nison (2001); TA-Lib `CDLINNECK` (`ta_CDLINNECK.c`).
 
 ### `CDLKICKING` — Kicking
@@ -246,7 +246,7 @@ Explained* (3rd ed., 2006); TA-Lib `ta_CDL*.c`.
 ### `CDLTHRUSTING` — Thrusting Pattern
 - **Warm-up:** 11 | **Output:** `-100`
 - **Formula:**
-  $$\mathrm{B}_{t-1}^{\mathrm{c}} \land \mathrm{Long}(t-1) \land \mathrm{W}_t \land O_t < L_{t-1} \land C_t > C_{t-1} + 0.05\,\overline{R}_{t,5} \land C_t \le M_{t-1}$$
+  $$\mathrm{B}_{t-1}^{\mathrm{c}} \land \mathrm{Long}(t-1) \land \mathrm{W}_t \land O_t < L_{t-1} \land C_t > C_{t-1} + 0.05\thinspace\overline{R}_{t,5} \land C_t \le M_{t-1}$$
 - **Source / Reference.** Nison (2001); TA-Lib `CDLTHRUSTING` (`ta_CDLTHRUSTING.c`).
 
 ---
