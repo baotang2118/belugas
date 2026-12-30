@@ -211,6 +211,8 @@ warm-up without any explicit offset bookkeeping.
 Extends the same lag-cancellation idea to a third pass:
 
 $$\mathrm{TEMA}_t = 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,
+\qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
+\qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)
 \qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(2)}\right)$$
 
 The coefficients $3, -3, 1$ come from expanding $1 - (1 - E)^3$, where $E$ is
