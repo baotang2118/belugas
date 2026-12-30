@@ -268,10 +268,12 @@ $$\mathrm{TRIMA}_t = \mathrm{SMA}_{m}\negthinspace\left(\mathrm{SMA}_{k}(P)\righ
 
 where:
 
-$$(k, m) = \begin{cases}
+```math
+(k, m) = \begin{cases}
 \left(\dfrac{n+1}{2},\ \dfrac{n+1}{2}\right) & \text{if } n \text{ is odd} \\[2mm]
 \left(\dfrac{n}{2}+1,\ \dfrac{n}{2}\right) & \text{if } n \text{ is even}
-\end{cases}$$
+\end{cases}
+```
 
 Either way the combined lookback is $(k - 1) + (m - 1) = n - 1$, and the
 weights rise $1, 2, \dots$ to the middle and fall away again, matching TA-Lib's
