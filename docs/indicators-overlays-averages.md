@@ -170,14 +170,10 @@ a Python-level loop.
 An EMA lags the price; a second EMA applied to the first lags it by roughly the
 same amount again. Subtracting that second-order lag cancels most of the first:
 
-$$\mathrm{DEMA}_t = 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
-\qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
-\qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)$$
-
 $$
 \begin{aligned}
 \mathrm{DEMA}_t
-  &= 2\,\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,\\
+  &= 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,\\
 \mathrm{EMA}^{(1)}
   &= \mathrm{EMA},\\
 \mathrm{EMA}^{(2)}
@@ -221,15 +217,10 @@ warm-up without any explicit offset bookkeeping.
 
 Extends the same lag-cancellation idea to a third pass:
 
-$$\mathrm{TEMA}_t = 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,
-\qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
-\qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)
-\qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(2)}\right)$$
-
 $$
 \begin{aligned}
 \mathrm{TEMA}_t
-  &= 3\,\mathrm{EMA}^{(1)}_t - 3\,\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,\\
+  &= 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,\\
 \mathrm{EMA}^{(1)}
   &= \mathrm{EMA},\\
 \mathrm{EMA}^{(2)}
