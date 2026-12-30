@@ -181,7 +181,7 @@ $$
 \mathrm{EMA}^{(1)}
   &= \mathrm{EMA},\\
 \mathrm{EMA}^{(2)}
-  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right).
+  &= \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right).
 \end{aligned}
 $$
 
@@ -233,9 +233,9 @@ $$
 \mathrm{EMA}^{(1)}
   &= \mathrm{EMA},\\
 \mathrm{EMA}^{(2)}
-  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right),\\
+  &= \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right),\\
 \mathrm{EMA}^{(3)}
-  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(2)}\right).
+  &= \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(2)}\right).
 \end{aligned}
 $$
 
