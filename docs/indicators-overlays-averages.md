@@ -297,7 +297,7 @@ where $e^{(j)}$ denotes the $j$-th consecutive `ema` pass of period $n$,
 
 $$
 \begin{aligned}
-e^{(1)}_t &= \mathrm{EMA}_n(\mathrm{Close})_t,\\
+e^{(1)}_t &= \mathrm{EMA}_n(\mathrm{P})_t,\\
 e^{(j)}_t &= \mathrm{EMA}_n\negthinspace\left(e^{(j-1)}\right)_t,
 \qquad j = 2,\ldots,6.
 \end{aligned}
