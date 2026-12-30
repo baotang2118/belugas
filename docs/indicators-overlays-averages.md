@@ -171,7 +171,7 @@ An EMA lags the price; a second EMA applied to the first lags it by roughly the
 same amount again. Subtracting that second-order lag cancels most of the first:
 
 $$\mathrm{DEMA}_t = 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
-\qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right)$$
+\qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)$$
 
 Both passes use the same $n$ and the same $\alpha$. The result is faster than a
 plain EMA at the cost of overshooting sharp moves.
@@ -210,7 +210,7 @@ warm-up without any explicit offset bookkeeping.
 Extends the same lag-cancellation idea to a third pass:
 
 $$\mathrm{TEMA}_t = 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,
-\qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\!\left(\mathrm{EMA}^{(2)}\right)$$
+\qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(2)}\right)$$
 
 The coefficients $3, -3, 1$ come from expanding $1 - (1 - E)^3$, where $E$ is
 the EMA operator; DEMA is the same expansion truncated at two terms.
@@ -246,7 +246,7 @@ every pass uses the chosen convention.
 An SMA of an SMA, which convolves two rectangular weightings into a triangular
 one that peaks at the centre of the window:
 
-$$\mathrm{TRIMA}_t = \mathrm{SMA}_{m}\!\left(\mathrm{SMA}_{k}(P)\right)_t$$
+$$\mathrm{TRIMA}_t = \mathrm{SMA}_{m}\negthinspace\left(\mathrm{SMA}_{k}(P)\right)_t$$
 
 where:
 
@@ -289,7 +289,7 @@ matches the TA-Lib lookback, which likewise ignores `vfactor`.
 
 Three weighted averages arranged so that the lag of the first two cancels:
 
-$$\mathrm{HMA}_t = \mathrm{WMA}\!\left(2\thinspace\mathrm{WMA}(P, \lfloor n/2 \rfloor) - \mathrm{WMA}(P, n),\ \lfloor \sqrt{n} \rfloor\right)_t$$
+$$\mathrm{HMA}_t = \mathrm{WMA}\negthinspace\left(2\thinspace\mathrm{WMA}(P, \lfloor n/2 \rfloor) - \mathrm{WMA}(P, n),\ \lfloor \sqrt{n} \rfloor\right)_t$$
 
 Doubling the half-length average and subtracting the full-length one produces a
 series that *overshoots* the current price by roughly the lag it was carrying;
@@ -313,7 +313,7 @@ An EMA applied to a de-lagged copy of the input. An EMA of period $n$ lags by
 about $\ell = \lfloor (n-1)/2 \rfloor$ bars, so that much of the recent change
 is added back before smoothing:
 
-$$\mathrm{ZLEMA}_t = \mathrm{EMA}\!\left(2P - P_{\cdot - \ell},\ n\right)_t,
+$$\mathrm{ZLEMA}_t = \mathrm{EMA}\negthinspace\left(2P - P_{\cdot - \ell},\ n\right)_t,
 \qquad \ell = \left\lfloor \frac{n-1}{2} \right\rfloor$$
 
 Because $2P_t - P_{t-\ell} = P_t + (P_t - P_{t-\ell})$, the de-lagged series is
@@ -437,8 +437,8 @@ Ehlers' adaptive average, driven by the Hilbert transform (see
 [volatility and cycle](indicators-volatility-cycle.md)). The smoothing factor
 comes from how fast the measured phase $\phi_t$ (in degrees) is turning:
 
-$$\Delta\phi_t = \max\!\left(\phi_{t-1} - \phi_t,\ 1\right), \qquad
-\alpha_t = \max\!\left(\frac{F}{\Delta\phi_t},\ S\right)$$
+$$\Delta\phi_t = \max\negthinspace\left(\phi_{t-1} - \phi_t,\ 1\right), \qquad
+\alpha_t = \max\negthinspace\left(\frac{F}{\Delta\phi_t},\ S\right)$$
 
 $$\mathrm{MAMA}_t = \alpha_t P_t + (1-\alpha_t)\thinspace\mathrm{MAMA}_{t-1}, \qquad
 \mathrm{FAMA}_t = \frac{\alpha_t}{2}\thinspace\mathrm{MAMA}_t + \left(1 - \frac{\alpha_t}{2}\right)\mathrm{FAMA}_{t-1}$$
@@ -473,7 +473,7 @@ line and ignores `window`, as TA-Lib does.
 `mavp(column, periods, min_period=2, max_period=30, *, ma_type="sma")` reads the
 period from a second column $Q_t$:
 
-$$n_t = \min\!\left(\max\!\left(\lfloor Q_t \rfloor,\ n_{\min}\right),\ n_{\max}\right),
+$$n_t = \min\negthinspace\left(\max\negthinspace\left(\lfloor Q_t \rfloor,\ n_{\min}\right),\ n_{\max}\right),
 \qquad \mathrm{MAVP}_t = \mathrm{MA}^{(\tau)}_t(P, n_t)$$
 
 One average is built per candidate period and selected row by row, so the

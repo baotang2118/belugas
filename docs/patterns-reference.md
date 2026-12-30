@@ -73,7 +73,7 @@ Explained* (3rd ed., 2006); TA-Lib `ta_CDL*.c`.
 ### `CDLRICKSHAWMAN` — Rickshaw Man
 - **Warm-up:** 10 | **Output:** `+100`
 - **Formula:**
-  $$\mathrm{Doji}(t) \land \mathrm{LongU}(t) \land \mathrm{LongS}(t) \land \mathrm{Near}\!\left(M_t,\ \frac{H_t+L_t}{2},\ t\right)$$
+  $$\mathrm{Doji}(t) \land \mathrm{LongU}(t) \land \mathrm{LongS}(t) \land \mathrm{Near}\negthinspace\left(M_t,\ \frac{H_t+L_t}{2},\ t\right)$$
 - **Source / Reference.** Nison (2001); TA-Lib `CDLRICKSHAWMAN` (`ta_CDLRICKSHAWMAN.c`).
 
 ### `CDLTAKURI` — Takuri (Dragonfly Doji with Very Long Lower Shadow)

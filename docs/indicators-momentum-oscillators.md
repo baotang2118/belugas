@@ -247,9 +247,9 @@ $$x_t = \begin{cases}
 0 & \text{otherwise}
 \end{cases}$$
 
-$$u_t = \mathrm{clamp}\!\left(0.33\thinspace x_t + 0.67\thinspace u_{t-1},\ -0.999,\ 0.999\right)$$
+$$u_t = \mathrm{clamp}\negthinspace\left(0.33\thinspace x_t + 0.67\thinspace u_{t-1},\ -0.999,\ 0.999\right)$$
 
-$$\mathrm{FISHER}_t = \frac{1}{2}\ln\!\left(\frac{1 + u_t}{1 - u_t}\right) + \frac{1}{2}\mathrm{FISHER}_{t-1},
+$$\mathrm{FISHER}_t = \frac{1}{2}\ln\negthinspace\left(\frac{1 + u_t}{1 - u_t}\right) + \frac{1}{2}\mathrm{FISHER}_{t-1},
 \qquad \mathrm{signal}_t = \mathrm{FISHER}_{t-1}$$
 
 **Output.** Struct of `fisher` and `signal`.

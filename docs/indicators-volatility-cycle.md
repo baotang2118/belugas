@@ -10,7 +10,7 @@ Volatility and cycle indicators.
 
 True Range is the widest of three spans, counting overnight gaps as movement:
 
-$$\mathrm{TR}_t = \max\!\left(H_t - L_t,\ \left|H_t - C_{t-1}\right|,\ \left|L_t - C_{t-1}\right|\right)$$
+$$\mathrm{TR}_t = \max\negthinspace\left(H_t - L_t,\ \left|H_t - C_{t-1}\right|,\ \left|L_t - C_{t-1}\right|\right)$$
 
 Warm-up is `1` leading null (no previous close on row 0). A bar is null unless
 $H_t$, $L_t$, and $C_{t-1}$ are all known.
@@ -106,7 +106,7 @@ John Ehlers' digital signal-processing indicators derive `ht_dcperiod`,
    \dfrac{360^\circ}{\arctan(X_t/R_t) \cdot 180^\circ/\pi}, & R_t \ne 0,\ X_t \ne 0 \\
    D_{t-1}, & \text{otherwise}
    \end{cases}$$
-   $$D_t^\ast \leftarrow \operatorname{clamp}\!\left(\operatorname{clamp}(D_t^\ast,\ [0.67 D_{t-1},\ 1.5 D_{t-1}]),\ [6, 50]\right)$$
+   $$D_t^\ast \leftarrow \operatorname{clamp}\negthinspace\left(\operatorname{clamp}(D_t^\ast,\ [0.67 D_{t-1},\ 1.5 D_{t-1}]),\ [6, 50]\right)$$
    $$D_t = 0.2\thinspace D_t^\ast + 0.8\thinspace D_{t-1}, \qquad
    \widehat{D}_t = 0.33\thinspace D_t + 0.67\thinspace\widehat{D}_{t-1}$$
 
@@ -132,9 +132,9 @@ Reports the struct `(in_phase, quadrature) = (I_t, Q_t)`. Warm-up is `32`.
 
 With $N_t = \operatorname{round}(\widehat{D}_t)$:
 
-$$a_t = \sum_{k=0}^{N_t-1} \sin\!\left(\frac{2\pi k}{N_t}\right) W_{t-k},
+$$a_t = \sum_{k=0}^{N_t-1} \sin\negthinspace\left(\frac{2\pi k}{N_t}\right) W_{t-k},
 \qquad
-b_t = \sum_{k=0}^{N_t-1} \cos\!\left(\frac{2\pi k}{N_t}\right) W_{t-k}$$
+b_t = \sum_{k=0}^{N_t-1} \cos\negthinspace\left(\frac{2\pi k}{N_t}\right) W_{t-k}$$
 
 $$\phi_t = \begin{cases}
 \arctan(a_t/b_t) \cdot \dfrac{180^\circ}{\pi}, & b_t \ne 0 \\[2mm]
@@ -154,9 +154,9 @@ $[-45^\circ, 315^\circ]$). Warm-up is `63`.
 Using $\phi_t$ in **degrees** (converted to radians before evaluating
 $\sin$):
 
-$$\mathrm{sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\thinspace\phi_t\right),
+$$\mathrm{sine}_t = \sin\negthinspace\left(\frac{\pi}{180^\circ}\thinspace\phi_t\right),
 \qquad
-\mathrm{lead\_sine}_t = \sin\!\left(\frac{\pi}{180^\circ}\thinspace(\phi_t + 45^\circ)\right)$$
+\mathrm{lead\_sine}_t = \sin\negthinspace\left(\frac{\pi}{180^\circ}\thinspace(\phi_t + 45^\circ)\right)$$
 
 Returns struct `(sine, lead_sine)`. Warm-up is `63`.
 
@@ -194,16 +194,16 @@ Warm-up is `63`.
 Fixed-period discrete Fourier projection onto one cycle of length $n$ (angles
 in **radians**):
 
-$$R_t = \sum_{j=0}^{n-1} \cos\!\left(\frac{2\pi j}{n}\right) P_{t-j}, \qquad
-I_t = \sum_{j=0}^{n-1} \sin\!\left(\frac{2\pi j}{n}\right) P_{t-j}$$
+$$R_t = \sum_{j=0}^{n-1} \cos\negthinspace\left(\frac{2\pi j}{n}\right) P_{t-j}, \qquad
+I_t = \sum_{j=0}^{n-1} \sin\negthinspace\left(\frac{2\pi j}{n}\right) P_{t-j}$$
 
 $$\varphi_t = \begin{cases}
-\left(\arctan\!\left(\dfrac{I_t}{R_t}\right) + \pi\thinspace[R_t < 0] + \dfrac{\pi}{2}\right) \bmod 2\pi & \text{if } |R_t| > 0.001 \\[2mm]
+\left(\arctan\negthinspace\left(\dfrac{I_t}{R_t}\right) + \pi\thinspace[R_t < 0] + \dfrac{\pi}{2}\right) \bmod 2\pi & \text{if } |R_t| > 0.001 \\[2mm]
 \dfrac{\pi}{2}\thinspace\mathrm{sgn}(I_t) & \text{otherwise}
 \end{cases}$$
 
 $$\mathrm{sine}_t = \sin(\varphi_t), \qquad
-\mathrm{lead}_t = \sin\!\left(\varphi_t + \frac{\pi}{4}\right)$$
+\mathrm{lead}_t = \sin\negthinspace\left(\varphi_t + \frac{\pi}{4}\right)$$
 
 Returns struct `(sine, lead)`. The $|R_t| \le 0.001$ threshold guards against
 division near zero. Warm-up is $n - 1$; default $n = 5$.

@@ -78,7 +78,7 @@ default). A zero slow average reports `0.0`.
 The one-period percentage rate of change of a triple exponential average:
 
 $$\mathrm{TRIX}_t = 100\left(\frac{e^{(3)}_t}{e^{(3)}_{t-1}} - 1\right),
-\qquad e^{(3)} = \mathrm{EMA}_n\!\left(\mathrm{EMA}_n\!\left(\mathrm{EMA}_n(P)\right)\right)$$
+\qquad e^{(3)} = \mathrm{EMA}_n\negthinspace\left(\mathrm{EMA}_n\negthinspace\left(\mathrm{EMA}_n(P)\right)\right)$$
 
 **Warm-up.** $3(n-1) + 1$ — the three EMA passes plus the one-bar difference.
 
@@ -106,7 +106,7 @@ contributes `0.0`. Warm-up is $\max(n_1, n_2, n_3)$.
 
 $$\mathrm{MI}_t = \sum_{i=0}^{n_{\text{slow}}-1}
 \frac{\mathrm{EMA}_{n_{\text{fast}}}(H - L)_{t-i}}
-{\mathrm{EMA}_{n_{\text{fast}}}\!\left(\mathrm{EMA}_{n_{\text{fast}}}(H - L)\right)_{t-i}}$$
+{\mathrm{EMA}_{n_{\text{fast}}}\negthinspace\left(\mathrm{EMA}_{n_{\text{fast}}}(H - L)\right)_{t-i}}$$
 
 Both averages use `mode="recursive"`, making the warm-up
 $2(n_{\text{fast}} - 1) + n_{\text{slow}} - 1$. Defaults are `fast=9` and
@@ -132,7 +132,7 @@ Warm-up is $\max(n - 1,\ \lfloor n/2 \rfloor + 1)$. Default $n = 20$.
 ### KST — Know Sure Thing
 
 $$\mathrm{KST}_t = 100 \sum_{k=1}^{4} k \cdot
-\mathrm{SMA}_{m_k}\!\left(\frac{P_t - P_{t-r_k}}{P_{t-r_k}}\right)_t,
+\mathrm{SMA}_{m_k}\negthinspace\left(\frac{P_t - P_{t-r_k}}{P_{t-r_k}}\right)_t,
 \qquad \mathrm{signal}_t = \mathrm{SMA}_{n_{\text{sig}}}(\mathrm{KST})_t$$
 
 Defaults: $r = (10, 15, 20, 30)$, $m = (10, 10, 10, 15)$, and
@@ -150,7 +150,7 @@ $$M_t = \mathrm{EMA}_{\text{fast}}(P)_t - \mathrm{EMA}_{\text{slow}}(P)_t$$
 $$K_t = 100 \cdot \frac{M_t - \min_{i<c} M_{t-i}}{\max_{i<c} M_{t-i} - \min_{i<c} M_{t-i}},
 \qquad D_t = \mathrm{EMA}_{k}(K)_t$$
 
-$$\mathrm{STC}_t = \mathrm{EMA}_{d}\!\left(
+$$\mathrm{STC}_t = \mathrm{EMA}_{d}\negthinspace\left(
 100 \cdot \frac{D_t - \min_{i<c} D_{t-i}}{\max_{i<c} D_{t-i} - \min_{i<c} D_{t-i}}
 \right)_t$$
 
@@ -164,8 +164,8 @@ flat range reports `0.0`.
 ### TSI — True Strength Index
 
 $$\mathrm{TSI}_t = 100 \cdot
-\frac{\mathrm{EMA}_{f}\!\left(\mathrm{EMA}_{s}(\Delta P)\right)_t}
-{\mathrm{EMA}_{f}\!\left(\mathrm{EMA}_{s}(\left|\Delta P\right|)\right)_t},
+\frac{\mathrm{EMA}_{f}\negthinspace\left(\mathrm{EMA}_{s}(\Delta P)\right)_t}
+{\mathrm{EMA}_{f}\negthinspace\left(\mathrm{EMA}_{s}(\left|\Delta P\right|)\right)_t},
 \qquad \Delta P_t = P_t - P_{t-1}$$
 
 Defaults: slow $s = 25$, fast $f = 13$, giving warm-up $s + f - 1$. A window

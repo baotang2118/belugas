@@ -46,7 +46,7 @@ contributes `0.0`. Warm-up is $n - 1$; default $n = 20$.
 
 ### FI — Force Index
 
-$$\mathrm{FI}_t = \mathrm{EMA}_n\!\left((C_t - C_{t-1})\thinspace V_t\right)$$
+$$\mathrm{FI}_t = \mathrm{EMA}_n\negthinspace\left((C_t - C_{t-1})\thinspace V_t\right)$$
 
 Defaults: $n = 13$. Warm-up is $n$.
 
@@ -114,7 +114,7 @@ Ignores volume and accumulates close-to-close true-range progress. Seeds at
 ### KVO — Klinger Volume Oscillator
 
 $$d_t = H_t - L_t, \qquad
-\tau_t = \mathrm{sgn}\!\left((H+L+C)_t - (H+L+C)_{t-1}\right)$$
+\tau_t = \mathrm{sgn}\negthinspace\left((H+L+C)_t - (H+L+C)_{t-1}\right)$$
 
 $$\mathrm{cm}_t = \begin{cases}
 d_{t-1} + d_t & \tau_t \ne \tau_{t-1} \\
@@ -164,7 +164,7 @@ Equivalent to `roc(column, 1)`. Zero $P_{t-1}$ reports `0.0`. Warm-up is `1`.
 
 ### DAILY_LOG_RETURN — Daily Logarithmic Return
 
-$$\mathrm{DLR}_t = 100 \ln\!\left(\frac{P_t}{P_{t-1}}\right)$$
+$$\mathrm{DLR}_t = 100 \ln\negthinspace\left(\frac{P_t}{P_{t-1}}\right)$$
 
 Continuously compounded (time-additive) return in percent. Assumes $P_t > 0$.
 Warm-up is `1`.

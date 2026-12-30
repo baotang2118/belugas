@@ -14,7 +14,7 @@ action: they fit a line, measure a spread, or compare two series. They live in
 Population variance of the window (divided by $n$, not $n - 1$):
 
 $$\mu_t = \frac{1}{n}\sum_{i=0}^{n-1} P_{t-i}, \qquad
-\mathrm{VAR}_t = \max\!\left(\frac{1}{n}\sum_{i=0}^{n-1} P_{t-i}^2 - \mu_t^2,\ 0\right)$$
+\mathrm{VAR}_t = \max\negthinspace\left(\frac{1}{n}\sum_{i=0}^{n-1} P_{t-i}^2 - \mu_t^2,\ 0\right)$$
 
 The single-pass identity can land marginally below zero when values are nearly
 identical, so the result is clipped at zero. Leading nulls: $n - 1$. Default
