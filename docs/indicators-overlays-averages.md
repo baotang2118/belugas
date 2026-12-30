@@ -171,6 +171,7 @@ An EMA lags the price; a second EMA applied to the first lags it by roughly the
 same amount again. Subtracting that second-order lag cancels most of the first:
 
 $$\mathrm{DEMA}_t = 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
+\qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
 \qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)$$
 
 Both passes use the same $n$ and the same $\alpha$. The result is faster than a
