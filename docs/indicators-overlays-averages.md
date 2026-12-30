@@ -293,7 +293,16 @@ $$\mathrm{T3}_t = c_1 e^{(6)}_t + c_2 e^{(5)}_t + c_3 e^{(4)}_t + c_4 e^{(3)}_t$
 $$c_1 = -v^3,\quad c_2 = 3v^2 + 3v^3,\quad
 c_3 = -6v^2 - 3v - 3v^3,\quad c_4 = 1 + 3v + 3v^2 + v^3$$
 
-where $e^{(j)}$ denotes the $j$-th consecutive `ema` pass of period $n$, and
+where $e^{(j)}$ denotes the $j$-th consecutive `ema` pass of period $n$,
+
+$$
+\begin{aligned}
+e^{(1)}_t &= \mathrm{EMA}_n(\mathrm{Close})_t,\\
+e^{(j)}_t &= \mathrm{EMA}_n\negthinspace\left(e^{(j-1)}\right)_t,
+\qquad j = 2,\ldots,6.
+\end{aligned}
+$$
+
 $v$ is `vfactor` ($0 \le v \le 1$, default `0.7`). Note that
 $c_1 + c_2 + c_3 + c_4 = 1$. At $v = 0$ the coefficients collapse to $c_4 = 1$
 and T3 equals the plain triple-smoothed EMA; at $v = 1$ it is the most
