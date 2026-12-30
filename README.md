@@ -72,6 +72,9 @@ uv run pytest                            # full test suite
 uv run pytest tests/uat/test_gold_prices.py  # XAU acceptance tests
 ```
 
+CI skips pushes and pull requests that change only Markdown files or files
+under `docs/`.
+
 ## License
 
 Licensed under the GNU General Public License v3.0 only. See [LICENSE](LICENSE).
