@@ -174,6 +174,17 @@ $$\mathrm{DEMA}_t = 2\thinspace\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,
 \qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
 \qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)$$
 
+$$
+\begin{aligned}
+\mathrm{DEMA}_t
+  &= 2\,\mathrm{EMA}^{(1)}_t - \mathrm{EMA}^{(2)}_t,\\
+\mathrm{EMA}^{(1)}
+  &= \mathrm{EMA},\\
+\mathrm{EMA}^{(2)}
+  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right).
+\end{aligned}
+$$
+
 Both passes use the same $n$ and the same $\alpha$. The result is faster than a
 plain EMA at the cost of overshooting sharp moves.
 
@@ -214,6 +225,19 @@ $$\mathrm{TEMA}_t = 3\thinspace\mathrm{EMA}^{(1)}_t - 3\thinspace\mathrm{EMA}^{(
 \qquad \mathrm{EMA}^{(1)} = \mathrm{EMA}
 \qquad \mathrm{EMA}^{(2)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(1)}\right)
 \qquad \mathrm{EMA}^{(3)} = \mathrm{EMA}\negthinspace\left(\mathrm{EMA}^{(2)}\right)$$
+
+$$
+\begin{aligned}
+\mathrm{TEMA}_t
+  &= 3\,\mathrm{EMA}^{(1)}_t - 3\,\mathrm{EMA}^{(2)}_t + \mathrm{EMA}^{(3)}_t,\\
+\mathrm{EMA}^{(1)}
+  &= \mathrm{EMA},\\
+\mathrm{EMA}^{(2)}
+  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(1)}\right),\\
+\mathrm{EMA}^{(3)}
+  &= \mathrm{EMA}\!\left(\mathrm{EMA}^{(2)}\right).
+\end{aligned}
+$$
 
 The coefficients $3, -3, 1$ come from expanding $1 - (1 - E)^3$, where $E$ is
 the EMA operator; DEMA is the same expansion truncated at two terms.
