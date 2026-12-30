@@ -467,10 +467,12 @@ $(I_t, Q_t)$ (see [volatility and cycle](indicators-volatility-cycle.md)). The
 smoothing factor comes from how fast the instantaneous phase $\phi_t$ (in
 degrees) is turning:
 
-$$\phi_t = \begin{cases}
+```math
+\phi_t = \begin{cases}
 \arctan(Q_t / I_t) \cdot \dfrac{180^\circ}{\pi}, & I_t \ne 0 \\[2mm]
 0^\circ, & I_t = 0
-\end{cases}$$
+\end{cases}
+```
 
 $$\Delta\phi_t = \max\negthinspace\left(\phi_{t-1} - \phi_t,\ 1\right), \qquad
 \alpha_t = \max\negthinspace\left(\frac{F}{\Delta\phi_t},\ S\right)$$
